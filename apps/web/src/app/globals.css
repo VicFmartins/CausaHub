@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --surface: 210 33% 98%;
+    --surface-low: 210 20% 96%;
+    --surface-lowest: 0 0% 100%;
+    --surface-high: 214 12% 91%;
+    --surface-highest: 210 12% 88%;
+    --background: 210 33% 98%;
+    --foreground: 210 15% 12%;
+    --on-surface: 210 15% 12%;
+    --on-surface-variant: 225 5% 28%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 15% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 15% 12%;
+    --primary: 218 89% 52%;
+    --primary-foreground: 0 0% 100%;
+    --primary-container: 223 41% 13%;
+    --secondary-container: 220 89% 57%;
+    --secondary: 218 89% 42%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 225 5% 43%;
+    --accent: 219 79% 95%;
+    --accent-foreground: 223 41% 13%;
+    --destructive: 0 75% 42%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 230 15% 78%;
+    --outline: 225 4% 47%;
+    --outline-variant: 225 8% 78%;
+    --input: 225 8% 78%;
+    --ring: 218 89% 52%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-surface text-foreground;
+    background-image:
+      radial-gradient(circle at top right, rgba(219, 225, 255, 0.75), transparent 22rem),
+      radial-gradient(circle at bottom left, rgba(252, 222, 181, 0.32), transparent 20rem);
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-headline text-on-surface;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: rgba(37, 99, 235, 0.16);
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton {
+  @apply relative overflow-hidden rounded-xl bg-surface-low;
+}
+
+.skeleton::after {
+  content: '';
+  @apply absolute inset-0 -translate-x-full;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+  animation: shimmer 1.5s infinite;
+}
+
+.bg-auth-pattern {
+  background-color: hsl(var(--surface));
+  background-image:
+    radial-gradient(rgba(219, 225, 255, 0.9) 0.7px, transparent 0.7px),
+    radial-gradient(rgba(219, 225, 255, 0.9) 0.7px, hsl(var(--surface)) 0.7px);
+  background-position: 0 0, 12px 12px;
+  background-size: 24px 24px;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px);
+}
+
+.ambient-shadow {
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.06);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

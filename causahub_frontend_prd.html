@@ -1,0 +1,43 @@
+# CausaHub - Frontend Design & Architecture Document
+
+## 1. Visão Geral
+O CausaHub é um ERP inteligente para ONGs. O frontend será construído como um SaaS multi-tenant moderno, priorizando eficiência operacional e clareza de dados.
+
+## 2. Stack Tecnológica
+- **Framework:** Next.js 14+ (App Router)
+- **Linguagem:** TypeScript (Strict Mode)
+- **Estilização:** Tailwind CSS
+- **State Management & Server Cache:** TanStack Query (React Query) v5
+- **Icons:** Lucide React
+- **Componentes Base:** Radix UI (acessibilidade)
+- **Formulários:** React Hook Form + Zod
+
+## 3. Arquitetura de Pastas (Mentalidade de Feature)
+- `/src/components`: Componentes universais (Buttons, Inputs, Modals).
+- `/src/features`: Lógica específica por domínio (auth, projects, donors, edital-ai).
+- `/src/hooks`: Hooks reutilizáveis (useAuth, useOrganizations).
+- `/src/services`: Camada de API (api.ts com interceptors para tokens JWT).
+- `/src/store`: Estados globais simples (Zustand para organização ativa).
+
+## 4. Mapa de Rotas & Telas
+### Públicas
+- `/login`: Autenticação.
+- `/register`: Cadastro de novo usuário/organização.
+
+### Privadas (Auth Guard + Organization Context)
+- `/app/dashboard`: Visão geral com métricas reais.
+- `/app/organizations`: Gestão multi-tenant (troca de contexto).
+- `/app/projects`: CRUD de projetos de impacto.
+- `/app/donors`: Gestão de base de doadores e histórico.
+- `/app/edital-ai`: Interface de processamento de texto com IA.
+- `/app/settings`: Configurações de perfil e segurança.
+
+## 5. Princípios de Design (UI/UX)
+- **Estética:** Limpa, profissional, tons de azul profundo (confiança) e cinzas suaves.
+- **Feedback:** Skeletons para loading, Toasts para ações, Empty States ilustrativos.
+- **RBAC:** Componentes de UI que se escondem/desabilitam baseados na Role do usuário.
+- **Densidade de Informação:** Equilibrada entre visualização de dados e espaços em branco para reduzir carga cognitiva.
+
+## 6. Integração de API
+- Interceptor de Request: Adiciona `Authorization: Bearer <token>`.
+- Interceptor de Response: Trata erro 401 (redireciona para login) e formata erros globais.

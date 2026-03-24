@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | CausaHub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-container": "#316bf3",
+                        "surface": "#f7f9fb",
+                        "on-tertiary-fixed": "#271901",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-tint": "#565e74",
+                        "outline": "#76777d",
+                        "primary-container": "#131b2e",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "tertiary-fixed": "#fcdeb5",
+                        "on-surface-variant": "#45464d",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary": "#000000",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary-container": "#98805d",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c6c6cd",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-container": "#271901",
+                        "surface-container": "#eceef0",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#00174b",
+                        "background": "#f7f9fb",
+                        "on-secondary-container": "#fefcff",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#7c839b",
+                        "surface-dim": "#d8dadc",
+                        "tertiary": "#000000",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-background": "#191c1e",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "secondary": "#0051d5",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "on-surface": "#191c1e",
+                        "on-primary-fixed": "#131b2e",
+                        "secondary-fixed": "#dbe1ff",
+                        "primary-fixed": "#dae2fd",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-bright": "#f7f9fb"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-pattern {
+            background-color: #f7f9fb;
+            background-image: radial-gradient(#dbe1ff 0.5px, transparent 0.5px), radial-gradient(#dbe1ff 0.5px, #f7f9fb 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased bg-pattern min-h-screen flex items-center justify-center p-6">
+<main class="w-full max-w-md">
+<!-- Brand Header -->
+<div class="text-center mb-10">
+<div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-primary-container mb-4 shadow-lg shadow-secondary/10">
+<span class="material-symbols-outlined text-secondary-fixed text-2xl" data-icon="hub">hub</span>
+</div>
+<h1 class="font-headline font-black text-3xl tracking-tighter text-on-surface">CausaHub</h1>
+<p class="text-on-surface-variant font-medium mt-2">The operating system for social impact.</p>
+</div>
+<!-- Login Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_20px_40px_rgba(15,23,42,0.06)] p-8 md:p-10 transition-all duration-300">
+<div class="mb-8">
+<h2 class="font-headline font-bold text-xl text-on-surface">Welcome back</h2>
+<p class="text-on-surface-variant text-sm mt-1">Please enter your details to sign in.</p>
+</div>
+<form action="#" class="space-y-5" method="POST">
+<!-- Email Field -->
+<div class="space-y-2">
+<label class="font-label text-xs font-bold uppercase tracking-widest text-on-surface-variant" for="email">Email Address</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline-variant text-sm" data-icon="mail">mail</span>
+</div>
+<input class="block w-full pl-10 pr-4 py-3 bg-surface-container-low border border-outline-variant/20 rounded-lg text-on-surface placeholder:text-outline focus:ring-2 focus:ring-secondary/10 focus:border-secondary transition-all outline-none text-sm" id="email" name="email" placeholder="name@organization.org" required="" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="font-label text-xs font-bold uppercase tracking-widest text-on-surface-variant" for="password">Password</label>
+<a class="text-xs font-semibold text-secondary hover:text-on-secondary-fixed-variant transition-colors" href="#">Forgot password?</a>
+</div>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline-variant text-sm" data-icon="lock">lock</span>
+</div>
+<input class="block w-full pl-10 pr-10 py-3 bg-surface-container-low border border-outline-variant/20 rounded-lg text-on-surface placeholder:text-outline focus:ring-2 focus:ring-secondary/10 focus:border-secondary transition-all outline-none text-sm" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute inset-y-0 right-0 pr-3 flex items-center text-outline-variant hover:text-on-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center">
+<input class="w-4 h-4 text-secondary border-outline-variant/30 rounded focus:ring-secondary/20 bg-surface-container-low" id="remember" name="remember" type="checkbox"/>
+<label class="ml-2 text-sm text-on-surface-variant font-medium" for="remember">Keep me signed in</label>
+</div>
+<!-- Login Button (Loading State included via opacity and pointer events) -->
+<button class="w-full flex items-center justify-center gap-2 py-3.5 px-4 bg-gradient-to-br from-primary-container to-slate-800 text-white font-headline font-bold rounded-lg shadow-lg shadow-primary-container/20 hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 group" type="submit">
+<span>Sign in to Dashboard</span>
+<!-- Loading Spinner (Hidden by default, shown if adding 'loading' class) -->
+<svg class="animate-spin h-4 w-4 text-white hidden" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+<path class="opacity-75" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" fill="currentColor"></path>
+</svg>
+</button>
+</form>
+<!-- Social Logins -->
+<div class="mt-8">
+<div class="relative mb-6">
+<div aria-hidden="true" class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant/20"></div>
+</div>
+<div class="relative flex justify-center text-xs">
+<span class="px-3 bg-surface-container-lowest text-outline-variant font-bold uppercase tracking-widest">Or continue with</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-3 px-4 py-2.5 bg-surface-container-lowest border border-outline-variant/20 rounded-lg hover:bg-surface-container-low transition-colors group">
+<img alt="Google" class="w-5 h-5 grayscale group-hover:grayscale-0 transition-all" data-alt="Google company logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJjC5QUrgO0Dc1nl7IlE6wwhoosBa6czputKjycYfGylkms8dFFprzn_hA--j8xPPljOxUF3EoSERqUXD4olJ7wDpMRiKbVfMWKysvCUYROXLYwv2s0CAgoe5AqEpbgXVluV-6QGaYJ1RbsVTJHT4BvafovH-DvFKwcY1FHb8Y80_nGbLBRagutK4_-XXZEmtj_8Cr0VBJjf9RuiLqfimo9Q6Fs7oX6nAQim0LUWXY50CEvBwpvpPntkgRqatYQ-NguPkkZr720E8"/>
+<span class="text-sm font-semibold text-on-surface-variant">Google</span>
+</button>
+<button class="flex items-center justify-center gap-3 px-4 py-2.5 bg-surface-container-lowest border border-outline-variant/20 rounded-lg hover:bg-surface-container-low transition-colors group">
+<span class="material-symbols-outlined text-xl text-on-surface-variant group-hover:text-blue-600 transition-colors" data-icon="corporate_fare">corporate_fare</span>
+<span class="text-sm font-semibold text-on-surface-variant">SSO</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Footer Links -->
+<p class="mt-8 text-center text-sm text-on-surface-variant font-medium">
+            Don't have an account? 
+            <a class="text-secondary font-bold hover:underline underline-offset-4 decoration-2 transition-all" href="#">Register your NGO</a>
+</p>
+<!-- Secondary Navigation/Help Links -->
+<nav class="mt-12 flex justify-center gap-6">
+<a class="text-xs text-outline font-semibold hover:text-on-surface-variant transition-colors" href="#">Privacy Policy</a>
+<a class="text-xs text-outline font-semibold hover:text-on-surface-variant transition-colors" href="#">Terms of Service</a>
+<a class="text-xs text-outline font-semibold hover:text-on-surface-variant transition-colors" href="#">Contact Support</a>
+</nav>
+</main>
+<!-- Visual Accent Element (Subtle Blob) -->
+<div class="fixed top-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary-fixed/30 blur-[120px] rounded-full -z-10 pointer-events-none"></div>
+<div class="fixed bottom-[-10%] left-[-10%] w-[30%] h-[30%] bg-tertiary-fixed/20 blur-[100px] rounded-full -z-10 pointer-events-none"></div>
+</body></html>

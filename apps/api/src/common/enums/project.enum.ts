@@ -1,0 +1,12 @@
+export enum ProjectStatus {
+  PLANNING = 'PLANNING',
+  ACTIVE = 'ACTIVE',
+  COMPLETED = 'COMPLETED',
+  CANCELLED = 'CANCELLED',
+}
+
+export enum ProjectMemberRole {
+  COORDINATOR = 'COORDINATOR',
+  VOLUNTEER = 'VOLUNTEER',
+  OBSERVER = 'OBSERVER',
+}

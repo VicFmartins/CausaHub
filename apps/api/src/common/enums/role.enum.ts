@@ -1,0 +1,13 @@
+export enum UserRole {
+  SUPER_ADMIN = 'SUPER_ADMIN',
+  ORG_ADMIN = 'ORG_ADMIN',
+  ORG_MEMBER = 'ORG_MEMBER',
+  VOLUNTEER = 'VOLUNTEER',
+  READONLY = 'READONLY',
+}
+
+export enum OrgRole {
+  ADMIN = 'ADMIN',
+  MEMBER = 'MEMBER',
+  VIEWER = 'VIEWER',
+}

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CausaHub | Global Relief NGO Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-container": "#316bf3",
+                        "surface": "#f7f9fb",
+                        "on-tertiary-fixed": "#271901",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-tint": "#565e74",
+                        "outline": "#76777d",
+                        "primary-container": "#131b2e",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "tertiary-fixed": "#fcdeb5",
+                        "on-surface-variant": "#45464d",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary": "#000000",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary-container": "#98805d",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c6c6cd",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-container": "#271901",
+                        "surface-container": "#eceef0",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#00174b",
+                        "background": "#f7f9fb",
+                        "on-secondary-container": "#fefcff",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#7c839b",
+                        "surface-dim": "#d8dadc",
+                        "tertiary": "#000000",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-background": "#191c1e",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "secondary": "#0051d5",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "on-surface": "#191c1e",
+                        "on-primary-fixed": "#131b2e",
+                        "secondary-fixed": "#dbe1ff",
+                        "primary-fixed": "#dae2fd",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-bright": "#f7f9fb"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+        .skeleton-shimmer {
+            background: linear-gradient(90deg, #f2f4f6 25%, #eceef0 50%, #f2f4f6 75%);
+            background-size: 200% 100%;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- SideNavBar -->
+<aside class="h-screen w-72 fixed left-0 top-0 flex flex-col bg-slate-100 dark:bg-slate-900 z-50 border-r border-slate-200/20">
+<div class="flex flex-col gap-2 p-6 h-full">
+<!-- NGO Brand Context -->
+<div class="mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="corporate_fare">corporate_fare</span>
+</div>
+<div>
+<h2 class="font-headline font-bold text-lg text-slate-900 dark:text-slate-50 leading-tight">Global Relief NGO</h2>
+<p class="text-xs font-label uppercase tracking-widest text-on-surface-variant/70">Admin Workspace</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-sm rounded-md font-bold transition-transform duration-200 ease-out border-l-2 border-blue-600" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['Inter'] text-sm tracking-wide">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-md hover:translate-x-1 transition-transform duration-200 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="corporate_fare">corporate_fare</span>
+<span class="font-['Inter'] text-sm tracking-wide">Organizations</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-md hover:translate-x-1 transition-transform duration-200 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="font-['Inter'] text-sm tracking-wide">Projects</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-md hover:translate-x-1 transition-transform duration-200 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="volunteer_activism">volunteer_activism</span>
+<span class="font-['Inter'] text-sm tracking-wide">Donors</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-md hover:translate-x-1 transition-transform duration-200 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-['Inter'] text-sm tracking-wide">Edital AI</span>
+</a>
+</nav>
+<button class="mt-4 mb-8 bg-primary-container text-white py-3 px-4 rounded-xl flex items-center justify-center gap-2 hover:shadow-lg transition-all active:scale-95 group">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+<span class="font-headline font-semibold">New Project</span>
+</button>
+<div class="mt-auto flex flex-col gap-1 border-t border-slate-200/20 pt-6">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-md transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-['Inter'] text-sm tracking-wide">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-error hover:bg-error/5 rounded-md transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-['Inter'] text-sm tracking-wide">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-72 min-h-screen">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-8 h-16 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl docked full-width top-0 z-40 sticky shadow-[0_20px_40px_rgba(15,23,42,0.04)]">
+<div class="flex items-center gap-8">
+<h1 class="text-xl font-black text-slate-900 dark:text-slate-50 tracking-tighter">CausaHub</h1>
+<nav class="hidden md:flex gap-6">
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200" href="#">Organizations</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-lg" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container-low border-none rounded-full text-sm focus:ring-2 focus:ring-secondary/20 w-64 transition-all" placeholder="Search workspace..." type="text"/>
+</div>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-secondary-container overflow-hidden ring-2 ring-surface">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="Close up professional headshot of a team member" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRPyQgBFRqF2DOjWiQmBIyQhwpOQ9hR8VmH3YSIaHoPXzpYTC9RnEbcdGyqRj4QViVl-2sSJFmrzyiDHwjX1IaX1Rj1l_4R9dGdcNvMZU1o9R3FS5ueHb8rkcvVEd8OqIznhpr5mTPxM3TOzEzhIwjljQ4Wo0b__5DtAUxFbHo3Ci4XZEPjwWXSu7ryUuNCvpL11oWHYUFMpTQtkzaL-BCHkLoM1BBczr2qUJrIP2zgvzWA0DyCltHMJR4QEfy11Nvdur8qAKmwOw"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-10 max-w-7xl mx-auto space-y-12">
+<!-- Header Section -->
+<section class="flex justify-between items-end">
+<div>
+<span class="label-sm uppercase tracking-widest text-on-surface-variant/60 font-label font-bold mb-2 block">Operational Overview</span>
+<h2 class="font-headline text-3xl font-extrabold tracking-tight text-on-surface">NGO Performance Dashboard</h2>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-surface-container-lowest border border-outline-variant/20 rounded-lg text-sm font-semibold flex items-center gap-2 hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="calendar_today">calendar_today</span>
+                        Last 30 Days
+                    </button>
+<button class="px-4 py-2 bg-secondary text-white rounded-lg text-sm font-semibold flex items-center gap-2 shadow-lg shadow-secondary/20 hover:-translate-y-0.5 transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="download">download</span>
+                        Export Report
+                    </button>
+</div>
+</section>
+<!-- Metrics Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Metric Card 1 (Skeleton) -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border-l-[3px] border-secondary shadow-[0_20px_40px_rgba(15,23,42,0.02)] flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="h-4 w-24 bg-surface-container-low rounded-full animate-pulse"></div>
+<div class="h-8 w-8 bg-surface-container-low rounded-lg animate-pulse"></div>
+</div>
+<div class="h-10 w-32 bg-surface-container-low rounded-lg animate-pulse"></div>
+<div class="h-4 w-48 bg-surface-container-low rounded-full animate-pulse"></div>
+</div>
+<!-- Metric Card 2 (Active) -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border-l-[3px] border-tertiary shadow-[0_20px_40px_rgba(15,23,42,0.02)] hover:scale-[1.02] transition-transform duration-300 group">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[0.6875rem] font-label font-bold uppercase tracking-wider text-on-surface-variant">Total Collected</span>
+<span class="material-symbols-outlined text-secondary opacity-0 group-hover:opacity-100 transition-opacity" data-icon="trending_up">trending_up</span>
+</div>
+<div class="font-headline text-3xl font-extrabold text-primary tabular-nums mb-1">$1,284,500</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+<span class="text-secondary font-bold font-label">+12.5%</span> vs previous month
+                    </p>
+</div>
+<!-- Metric Card 3 (Active) -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border-l-[3px] border-secondary-container shadow-[0_20px_40px_rgba(15,23,42,0.02)] hover:scale-[1.02] transition-transform duration-300 group">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[0.6875rem] font-label font-bold uppercase tracking-wider text-on-surface-variant">Total Donors</span>
+<span class="material-symbols-outlined text-secondary-container opacity-0 group-hover:opacity-100 transition-opacity" data-icon="person_add">person_add</span>
+</div>
+<div class="font-headline text-3xl font-extrabold text-primary tabular-nums mb-1">42,891</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+<span class="text-secondary font-bold font-label">3.2k</span> new donors this week
+                    </p>
+</div>
+</section>
+<!-- Main Content Area: Chart and Activities -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Donation Trends Chart -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-8 rounded-xl shadow-[0_20px_40px_rgba(15,23,42,0.02)]">
+<div class="flex justify-between items-center mb-10">
+<div>
+<h3 class="font-headline text-xl font-bold text-on-surface">Donation Growth</h3>
+<p class="text-sm text-on-surface-variant">Monthly contribution trajectory</p>
+</div>
+<div class="flex gap-2 bg-surface-container-low p-1 rounded-lg">
+<button class="px-3 py-1 text-xs font-bold bg-white shadow-sm rounded-md">Amount</button>
+<button class="px-3 py-1 text-xs font-bold text-on-surface-variant">Volume</button>
+</div>
+</div>
+<!-- Simplified Visual Chart -->
+<div class="relative h-64 w-full flex items-end gap-3 pb-6">
+<div class="flex-1 bg-surface-container-high rounded-t-lg transition-all hover:bg-secondary/40 h-[40%] group relative">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity">$12k</span>
+</div>
+<div class="flex-1 bg-surface-container-high rounded-t-lg transition-all hover:bg-secondary/40 h-[55%] group relative">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity">$18k</span>
+</div>
+<div class="flex-1 bg-surface-container-high rounded-t-lg transition-all hover:bg-secondary/40 h-[45%] group relative">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity">$15k</span>
+</div>
+<div class="flex-1 bg-secondary rounded-t-lg h-[85%] group relative">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 text-xs font-bold opacity-100">$32k</span>
+</div>
+<div class="flex-1 bg-surface-container-high rounded-t-lg transition-all hover:bg-secondary/40 h-[60%] group relative">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity">$21k</span>
+</div>
+<div class="flex-1 bg-surface-container-high rounded-t-lg transition-all hover:bg-secondary/40 h-[75%] group relative">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity">$28k</span>
+</div>
+<div class="flex-1 bg-surface-container-high rounded-t-lg transition-all hover:bg-secondary/40 h-[95%] group relative">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity">$38k</span>
+</div>
+</div>
+<div class="flex justify-between text-[10px] uppercase font-bold tracking-widest text-on-surface-variant/40 pt-4 border-t border-outline-variant/10">
+<span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span>
+</div>
+</div>
+<!-- Recent Activities -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_20px_40px_rgba(15,23,42,0.02)]">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-headline text-xl font-bold text-on-surface">Live Feed</h3>
+<span class="material-symbols-outlined text-outline" data-icon="more_horiz">more_horiz</span>
+</div>
+<div class="space-y-6">
+<!-- Activity Item -->
+<div class="flex gap-4 items-start group">
+<div class="mt-1 h-8 w-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-lg" data-icon="favorite" data-weight="fill" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<div class="flex-1 pb-4 border-b border-outline-variant/10">
+<p class="text-sm font-semibold text-on-surface group-hover:text-secondary transition-colors cursor-pointer">Major Donation Received</p>
+<p class="text-xs text-on-surface-variant mb-2">Anonymous donor sent $50,000 to Amazon Relief</p>
+<span class="text-[10px] font-bold text-outline uppercase tracking-wider">2 mins ago</span>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="flex gap-4 items-start group">
+<div class="mt-1 h-8 w-8 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-lg" data-icon="flag">flag</span>
+</div>
+<div class="flex-1 pb-4 border-b border-outline-variant/10">
+<p class="text-sm font-semibold text-on-surface group-hover:text-secondary transition-colors cursor-pointer">Milestone Reached</p>
+<p class="text-xs text-on-surface-variant mb-2">Education for All project reached 75% funding</p>
+<span class="text-[10px] font-bold text-outline uppercase tracking-wider">1 hour ago</span>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="flex gap-4 items-start group">
+<div class="mt-1 h-8 w-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-lg" data-icon="description">description</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-semibold text-on-surface group-hover:text-secondary transition-colors cursor-pointer">Annual Report Generated</p>
+<p class="text-xs text-on-surface-variant mb-2">AI-assisted edital review for Q3 is ready</p>
+<span class="text-[10px] font-bold text-outline uppercase tracking-wider">4 hours ago</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 text-sm font-bold text-secondary hover:bg-secondary/5 rounded-lg transition-all">View All Activity</button>
+</div>
+</section>
+<!-- Projects Table -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0_20px_40px_rgba(15,23,42,0.02)] overflow-hidden">
+<div class="p-8 border-b border-outline-variant/10 flex justify-between items-center">
+<h3 class="font-headline text-xl font-bold">Priority Projects</h3>
+<div class="flex items-center gap-4">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Sort by: Status</span>
+<span class="material-symbols-outlined text-outline cursor-pointer" data-icon="filter_list">filter_list</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-high/50 text-on-surface-variant font-label text-[0.6875rem] uppercase tracking-wider">
+<tr>
+<th class="px-8 py-4 font-bold">Project Name</th>
+<th class="px-8 py-4 font-bold">Category</th>
+<th class="px-8 py-4 font-bold">Funding Progress</th>
+<th class="px-8 py-4 font-bold">Deadline</th>
+<th class="px-8 py-4 font-bold">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg text-slate-500" data-icon="waves">waves</span>
+</div>
+<span class="font-semibold text-sm">Clean Water Initiative</span>
+</div>
+</td>
+<td class="px-8 py-5 text-sm text-on-surface-variant">Sustainability</td>
+<td class="px-8 py-5">
+<div class="w-full max-w-[120px] bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 82%;"></div>
+</div>
+<span class="text-[10px] font-bold mt-1 block tabular-nums">82% ($142k)</span>
+</td>
+<td class="px-8 py-5 text-sm font-medium tabular-nums">Oct 24, 2024</td>
+<td class="px-8 py-5">
+<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold uppercase tracking-wider">On Track</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg text-slate-500" data-icon="school">school</span>
+</div>
+<span class="font-semibold text-sm">Tech for Rural Schools</span>
+</div>
+</td>
+<td class="px-8 py-5 text-sm text-on-surface-variant">Education</td>
+<td class="px-8 py-5">
+<div class="w-full max-w-[120px] bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 45%;"></div>
+</div>
+<span class="text-[10px] font-bold mt-1 block tabular-nums">45% ($89k)</span>
+</td>
+<td class="px-8 py-5 text-sm font-medium tabular-nums">Dec 12, 2024</td>
+<td class="px-8 py-5">
+<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold uppercase tracking-wider">Fundraising</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+<!-- FAB (Suppressed based on context, but visible on Dashboard) -->
+<button class="fixed bottom-8 right-8 h-14 w-14 rounded-full bg-primary-container text-white shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined text-2xl" data-icon="bolt">bolt</span>
+<span class="absolute right-full mr-4 px-3 py-1.5 bg-primary-container text-white text-xs font-bold rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-xl">Quick Insights</span>
+</button>
+</body></html>
